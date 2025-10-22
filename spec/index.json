@@ -1,0 +1,42 @@
+{
+  "dts": "spec-index",
+  "version": "1.0.0",
+  "modules": [
+    {
+      "name": "common",
+      "id": "https://spec.dts.dev/schema/common-1.0.0.json",
+      "path": "spec/jsonschema/common.schema.json",
+      "semver": "1.0.0"
+    },
+    {
+      "name": "model",
+      "id": "https://spec.dts.dev/schema/model-1.0.0.json",
+      "path": "spec/jsonschema/model.schema.json",
+      "semver": "1.0.0"
+    },
+    {
+      "name": "traces-events",
+      "id": "https://spec.dts.dev/schema/traces-events-1.0.0.json",
+      "path": "spec/jsonschema/traces-events.schema.json",
+      "semver": "1.0.0"
+    },
+    {
+      "name": "traces-causal",
+      "id": "https://spec.dts.dev/schema/traces-causal-1.0.0.json",
+      "path": "spec/jsonschema/traces-causal.schema.json",
+      "semver": "1.0.0"
+    },
+    {
+      "name": "traces-rng",
+      "id": "https://spec.dts.dev/schema/traces-rng-1.0.0.json",
+      "path": "spec/jsonschema/traces-rng.schema.json",
+      "semver": "1.0.0"
+    },
+    {
+      "name": "units",
+      "id": "https://spec.dts.dev/schema/units-1.0.0.json",
+      "path": "spec/jsonschema/units.schema.json",
+      "semver": "1.0.0"
+    }
+  ]
+}
