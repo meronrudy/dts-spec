@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.dts.dev/schema/traces-events-1.0.0.json",
+  "title": "DTS Traces — Events",
+  "description": "Fixed-length numeric event rows (len=8) written to HDF5 /traces/events per [dts-io.traces.write_events()](dts/crates/dts-io/src/traces.rs:24). Logical field semantics TBD; index positions are canonical.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/EventRow" },
+  "$defs": {
+    "EventRow": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number", "description": "time_s (TBD precise semantics)" },
+        { "$ref": "./common.schema.json#/$defs/Uint64", "description": "src_id (TBD mapping)" },
+        { "$ref": "./common.schema.json#/$defs/Uint64", "description": "dst_id (TBD mapping)" },
+        { "$ref": "./common.schema.json#/$defs/Uint64", "description": "synapse_id (TBD mapping)" },
+        { "type": "number", "description": "weight (TBD units/range)" },
+        { "type": "number", "description": "delay_s (TBD range)" },
+        { "type": "integer", "description": "event_code (TBD taxonomy)" },
+        { "type": "number", "description": "aux (reserved)" }
+      ],
+      "minItems": 8,
+      "maxItems": 8,
+      "items": false,
+      "additionalItems": false
+    }
+  },
+  "x-dts-physical": {
+    "container": "HDF5",
+    "dataset": "/traces/events"
+  },
+  "examples": [
+    [ 0.0005, 1, 2, 10, 0.6, 0.001, 0, 0.0 ]
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.dts.dev/schema/traces-causal-1.0.0.json",
+  "title": "DTS Traces — Causal",
+  "description": "Fixed-length numeric causal rows (len=9) written to HDF5 /traces/causal per [dts-io.traces.write_causal()](dts/crates/dts-io/src/traces.rs:94); p_causal is at index 8 as used by CLI summaries. Other positions are TBD and will be formalized.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/CausalRow" },
+  "$defs": {
+    "CausalRow": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number", "description": "t0_s (TBD)" },
+        { "type": "number", "description": "t1_s (TBD)" },
+        { "$ref": "./common.schema.json#/$defs/Uint64", "description": "pre_id (TBD)" },
+        { "$ref": "./common.schema.json#/$defs/Uint64", "description": "post_id (TBD)" },
+        { "$ref": "./common.schema.json#/$defs/Uint64", "description": "synapse_id (TBD)" },
+        { "type": "number", "description": "lag_s (TBD)" },
+        { "type": "number", "description": "sigma (TBD)" },
+        { "type": "number", "description": "mu_or_stat (TBD)" },
+        { "type": "number", "minimum": 0.0, "maximum": 1.0, "description": "p_causal ∈ [0,1]" }
+      ],
+      "minItems": 9,
+      "maxItems": 9,
+      "items": false,
+      "additionalItems": false
+    }
+  },
+  "x-dts-physical": {
+    "container": "HDF5",
+    "dataset": "/traces/causal"
+  },
+  "examples": [
+    [ 0.001, 0.002, 1, 2, 10, 0.001, 0.01, 0.0, 0.75 ]
+  ]
+}

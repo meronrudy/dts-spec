@@ -1,0 +1,22 @@
+[package]
+name = "dts-io"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "DTS canonical HDF5 IO and schema validator"
+repository = "https://example.com/your/repo"
+
+[dependencies]
+hdf5 = "0.8"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "1.0"
+dts-ir = { path = "../dts-ir" }
+
+
+[dev-dependencies]
+tempfile = "3"
+anyhow = "1.0"
+
+[lib]
+path = "src/lib.rs"

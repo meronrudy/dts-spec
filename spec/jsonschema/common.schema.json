@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.dts.dev/schema/common-1.0.0.json",
+  "title": "DTS Common Definitions",
+  "description": "Common definitions shared across DTS schemas. See IO surfaces in dts-io: [dts-io/src/schema.rs](dts/crates/dts-io/src/schema.rs).",
+  "type": "object",
+  "$defs": {
+    "Uint64": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Unsigned 64-bit integer identifier. JSON integer is limited by 2^53-1 in some runtimes; producers/consumers MUST preserve exact values. Use string transport if necessary. x-dts note retains intended precision.",
+      "x-dts-integer-format": "uint64"
+    },
+    "NonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "JsonObject": {
+      "type": "object",
+      "description": "Arbitrary JSON object with free-form properties.",
+      "additionalProperties": true
+    }
+  },
+  "examples": [
+    { "id": 1, "name": "common-defs-usage-hint" }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@dts/spec-types",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TypeScript declaration types derived from DTS canonical JSON Schemas.",
+  "types": "./index.d.ts",
+  "license": "MIT",
+  "keywords": [
+    "dts",
+    "types",
+    "json-schema",
+    "hdf5",
+    "spec-first"
+  ]
+}

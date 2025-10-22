@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.dts.dev/schema/model-1.0.0.json",
+  "title": "DTS Model",
+  "description": "Logical graph model persisted row-wise as JSON strings under HDF5 datasets /model/vertices and /model/hyperedges; see writers [dts-io.model.write_model()](dts/crates/dts-io/src/model.rs:16) and dataset constants [dts-io.schema.DS_VERTICES](dts/crates/dts-io/src/schema.rs:5), [dts-io.schema.DS_HYPEREDGES](dts/crates/dts-io/src/schema.rs:6).",
+  "type": "object",
+  "$defs": {
+    "Vertex": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "./common.schema.json#/$defs/Uint64" },
+        "vtype": { "$ref": "./common.schema.json#/$defs/NonEmptyString", "description": "Logical vertex type (dialect-specific)." },
+        "attrs": { "$ref": "./common.schema.json#/$defs/JsonObject" }
+      },
+      "required": ["id", "vtype", "attrs"],
+      "additionalProperties": false
+    },
+    "Hyperedge": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "./common.schema.json#/$defs/Uint64" },
+        "etype": { "$ref": "./common.schema.json#/$defs/NonEmptyString", "description": "Logical edge type (dialect-specific)." },
+        "src": {
+          "type": "array",
+          "items": { "$ref": "./common.schema.json#/$defs/Uint64" },
+          "minItems": 1,
+          "description": "Source vertex ids."
+        },
+        "dst": {
+          "type": "array",
+          "items": { "$ref": "./common.schema.json#/$defs/Uint64" },
+          "minItems": 1,
+          "description": "Destination vertex ids."
+        },
+        "attrs": { "$ref": "./common.schema.json#/$defs/JsonObject" }
+      },
+      "required": ["id", "etype", "src", "dst", "attrs"],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "vertices": { "type": "array", "items": { "$ref": "#/$defs/Vertex" } },
+    "hyperedges": { "type": "array", "items": { "$ref": "#/$defs/Hyperedge" } },
+    "dialects": {
+      "type": "array",
+      "description": "Optional list of dialect identifiers. Note: not persisted by current reader; see [dts-io.model.read_model()](dts/crates/dts-io/src/model.rs:94).",
+      "items": { "$ref": "./common.schema.json#/$defs/NonEmptyString" }
+    }
+  },
+  "required": ["vertices", "hyperedges"],
+  "additionalProperties": false,
+  "x-dts-physical": {
+    "container": "HDF5",
+    "datasets": {
+      "vertices": "/model/vertices",
+      "hyperedges": "/model/hyperedges"
+    }
+  },
+  "examples": [
+    {
+      "vertices": [
+        { "id": 1, "vtype": "neuron", "attrs": { "pop": "A" } },
+        { "id": 2, "vtype": "neuron", "attrs": { "pop": "B" } }
+      ],
+      "hyperedges": [
+        { "id": 1, "etype": "synapse", "src": [1], "dst": [2], "attrs": { "weight": 0.5 } }
+      ]
+    }
+  ]
+}

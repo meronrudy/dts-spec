@@ -1,0 +1,21 @@
+[workspace]
+members = [
+  "crates/none",
+  "tools/dts-cli",
+  "crates/dts-ir",
+  "crates/dts-io",
+  "crates/dts-uec",
+  "crates/dts-dpo",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.79"
+
+[workspace.lints.rust]
+warnings = "deny"
+
+[workspace.metadata]
+# reserved for future CI config

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.dts.dev/schema/units-1.0.0.json",
+  "title": "DTS Units and Quantities",
+  "description": "Lightweight quantity schema to annotate values with units. UEC IR uses strongly typed units per [dts-ir/units.rs](dts/crates/dts-ir/src/units.rs); persisted DTS datasets are numeric but may include unit annotations in JSON contexts.",
+  "type": "object",
+  "$defs": {
+    "UnitSymbol": {
+      "type": "string",
+      "description": "Canonical unit symbol (subset of SI).",
+      "enum": ["s", "V", "S", "A", "m", "m/s"],
+      "x-dts-tbd": "This set is derived from [dts-ir.units.*](dts/crates/dts-ir/src/units.rs:6) and may expand."
+    },
+    "Quantity": {
+      "type": "object",
+      "properties": {
+        "value": { "type": "number" },
+        "unit": { "$ref": "#/$defs/UnitSymbol" }
+      },
+      "required": ["value", "unit"],
+      "additionalProperties": false
+    }
+  },
+  "examples": [
+    { "value": 0.001, "unit": "s" },
+    { "value": 20.0, "unit": "mV" }
+  ]
+}

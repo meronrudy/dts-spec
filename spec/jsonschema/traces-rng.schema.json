@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.dts.dev/schema/traces-rng-1.0.0.json",
+  "title": "DTS Traces — RNG Ledger",
+  "description": "Canonical RNG ledger rows persisted as JSON per [dts-io.traces.write_rng()](dts/crates/dts-io/src/traces.rs:158) produced from [dts-uec.replay.ReplayLedger.declaration()](dts/crates/dts-uec/src/replay.rs:16). Algorithm identifiers and function names will be normalized here.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/RngEntry" },
+  "$defs": {
+    "AlgoId": {
+      "type": "string",
+      "description": "Canonical RNG algorithm id.",
+      "enum": ["xoshiro256pp"],
+      "x-dts-tbd": "Extensible; include version/params if needed."
+    },
+    "StreamId": { "$ref": "./common.schema.json#/$defs/Uint64" },
+    "RngCreate": {
+      "type": "object",
+      "properties": {
+        "op": { "const": "create" },
+        "stream": { "$ref": "#/$defs/StreamId" },
+        "algo": { "$ref": "#/$defs/AlgoId" },
+        "seed": {
+          "type": "array",
+          "description": "Seed words; length depends on algorithm. For xoshiro256**, four 64-bit words.",
+          "items": { "$ref": "./common.schema.json#/$defs/Uint64" },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": ["op", "stream", "algo", "seed"],
+      "additionalProperties": false
+    },
+    "RngCall": {
+      "type": "object",
+      "properties": {
+        "op": { "const": "call" },
+        "stream": { "$ref": "#/$defs/StreamId" },
+        "fn": { "type": "string", "enum": ["next_u64", "next_f64"] },
+        "result_u64": { "$ref": "./common.schema.json#/$defs/Uint64" },
+        "result_f64": { "type": "number" }
+      },
+      "oneOf": [
+        { "required": ["op", "stream", "fn", "result_u64"], "properties": { "fn": { "const": "next_u64" } } },
+        { "required": ["op", "stream", "fn", "result_f64"], "properties": { "fn": { "const": "next_f64" } } }
+      ],
+      "additionalProperties": false
+    },
+    "RngEntry": {
+      "oneOf": [
+        { "$ref": "#/$defs/RngCreate" },
+        { "$ref": "#/$defs/RngCall" }
+      ]
+    }
+  },
+  "x-dts-physical": {
+    "container": "HDF5",
+    "dataset": "/traces/rng"
+  },
+  "examples": [
+    { "op": "create", "stream": 1, "algo": "xoshiro256pp", "seed": [1,2,3,4] },
+    { "op": "call", "stream": 1, "fn": "next_u64", "result_u64": 42 },
+    { "op": "call", "stream": 1, "fn": "next_f64", "result_f64": 0.123456789 }
+  ]
+}
