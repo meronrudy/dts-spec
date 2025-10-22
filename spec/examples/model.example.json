@@ -1,0 +1,9 @@
+{
+  "vertices": [
+    { "id": 1, "vtype": "neuron", "attrs": { "pop": "A" } },
+    { "id": 2, "vtype": "neuron", "attrs": { "pop": "B" } }
+  ],
+  "hyperedges": [
+    { "id": 1, "etype": "synapse", "src": [1], "dst": [2], "attrs": { "weight": 0.5 } }
+  ]
+}

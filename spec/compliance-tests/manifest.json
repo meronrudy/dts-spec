@@ -1,0 +1,16 @@
+{
+  "schemas": {
+    "model": "spec/jsonschema/model.schema.json",
+    "traces-events": "spec/jsonschema/traces-events.schema.json",
+    "traces-causal": "spec/jsonschema/traces-causal.schema.json",
+    "traces-rng": "spec/jsonschema/traces-rng.schema.json"
+  },
+  "tests": [
+    { "schema": "model", "file": "spec/examples/model.example.json", "valid": true },
+    { "schema": "traces-events", "file": "spec/examples/traces-events.example.json", "valid": true },
+    { "schema": "traces-events", "file": "spec/compliance-tests/invalid/traces-events.invalid.len7.json", "valid": false },
+    { "schema": "traces-causal", "file": "spec/examples/traces-causal.example.json", "valid": true },
+    { "schema": "traces-causal", "file": "spec/compliance-tests/invalid/causal.invalid.p_causal_out_of_range.json", "valid": false },
+    { "schema": "traces-rng", "file": "spec/examples/traces-rng.example.json", "valid": true }
+  ]
+}

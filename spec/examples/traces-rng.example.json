@@ -1,0 +1,5 @@
+[
+  { "op": "create", "stream": 1, "algo": "xoshiro256pp", "seed": [1, 2, 3, 4] },
+  { "op": "call", "stream": 1, "fn": "next_u64", "result_u64": 42 },
+  { "op": "call", "stream": 1, "fn": "next_f64", "result_f64": 0.123456789 }
+]
